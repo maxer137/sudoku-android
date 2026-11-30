@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -25,7 +27,7 @@ fun SettingsSheet(
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Text("Settings", style = MaterialTheme.typography.titleLarge)
             SettingSwitch(
                 label = "Highlight row and column",
@@ -41,6 +43,16 @@ fun SettingsSheet(
                 label = "Show conflicting numbers",
                 checked = settings.showConflicts,
                 onCheckedChange = { onSettingsChange(settings.copy(showConflicts = it)) },
+            )
+            SettingSwitch(
+                label = "Show hint button",
+                checked = settings.showHintButton,
+                onCheckedChange = { onSettingsChange(settings.copy(showHintButton = it)) },
+            )
+            SettingSwitch(
+                label = "Show mistake check button",
+                checked = settings.showCheckButton,
+                onCheckedChange = { onSettingsChange(settings.copy(showCheckButton = it)) },
             )
             SettingSwitch(
                 label = "Show timer",

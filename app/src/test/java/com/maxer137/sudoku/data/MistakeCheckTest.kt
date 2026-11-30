@@ -39,7 +39,7 @@ class MistakeCheckTest {
         val values = puzzle.toValues()
         for (cell in 0 until 81) if (values[cell] == 0) for (d in 1..9) if (d != solution[cell]) {
             val result = puzzle.fill(cell, d).check() as CheckResult.Mistake
-            assertEquals(House.boxOf(cell), result.box)
+            assertEquals(cell.toPos(), result.pos)
         }
     }
 
@@ -56,7 +56,7 @@ class MistakeCheckTest {
     }
 
     @Test
-    fun check_severalWrongDigitsPointAtABoxWithOne() {
+    fun check_severalWrongDigitsPointAtOneOfThem() {
         val random = Random(5)
         val values = puzzle.toValues()
         val empty = (0 until 81).filter { values[it] == 0 }
@@ -71,7 +71,7 @@ class MistakeCheckTest {
                 assertEquals(CheckResult.Correct, result)
             } else {
                 result as CheckResult.Mistake
-                assertTrue(result.box.positions.any { it in mistakes })
+                assertTrue(result.pos in mistakes)
                 assertVisibleSymptomIsReal(board, result.symptom)
             }
         }

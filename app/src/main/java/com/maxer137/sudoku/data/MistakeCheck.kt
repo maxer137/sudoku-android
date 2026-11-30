@@ -22,8 +22,12 @@ data class Symptom(
 sealed interface CheckResult {
     data object Correct : CheckResult
 
-    /** [box] contains a wrong digit, which causes [symptom] if there is one. */
-    data class Mistake(val symptom: Symptom?, val box: House) : CheckResult
+    /** The digit at [pos] is wrong, which causes [symptom] if there is one. */
+    data class Mistake(val symptom: Symptom?, val pos: Pos) : CheckResult {
+        val box: House
+            get() = House.boxOf(pos.toCell())
+    }
+
     data object Unavailable : CheckResult
 }
 
@@ -34,7 +38,7 @@ fun Sudoku.check(): CheckResult {
     if (mistakes.isEmpty()) return CheckResult.Correct
 
     val (symptom, culprit) = explain(toValues(), solution, mistakes)
-    return CheckResult.Mistake(symptom, House.boxOf(culprit ?: mistakes.first()))
+    return CheckResult.Mistake(symptom, (culprit ?: mistakes.first()).toPos())
 }
 
 /** Reasons on from [board] until something breaks. Returns what did, and the mistake behind it. */
