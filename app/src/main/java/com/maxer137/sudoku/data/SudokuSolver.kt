@@ -8,11 +8,11 @@ enum class Difficulty(val level: Int, val minGivens: Int) { EASY(1, 36), MEDIUM(
 private val ALL = 0x1FF
 private fun bit(d: Int) = 1 shl (d - 1)
 
-private val ROWS  = List(9) { r -> IntArray(9) { c -> r * 9 + c } }
-private val COLS  = List(9) { c -> IntArray(9) { r -> r * 9 + c } }
-private val BOXES = List(9) { b -> IntArray(9) { k -> (b / 3 * 3 + k / 3) * 9 + (b % 3 * 3 + k % 3) } }
+internal val ROWS  = List(9) { r -> IntArray(9) { c -> r * 9 + c } }
+internal val COLS  = List(9) { c -> IntArray(9) { r -> r * 9 + c } }
+internal val BOXES = List(9) { b -> IntArray(9) { k -> (b / 3 * 3 + k / 3) * 9 + (b % 3 * 3 + k % 3) } }
 private val UNITS = ROWS + COLS + BOXES
-private val PEERS = Array(81) { i ->
+internal val PEERS = Array(81) { i ->
     UNITS.filter { i in it }.flatMap { it.toList() }.filter { it != i }.distinct().toIntArray()
 }
 
